@@ -49,3 +49,31 @@ npm run pages:dev
 
 The storefront is a front-end demo: search, category filters, and the bag work
 in the browser, but no real orders or payments are processed.
+
+## Admin product catalogue
+
+The private admin panel is available at `/admin/`. It uses Firebase
+Authentication to sign in and Firestore to save products in the `products`
+collection. Access is checked against an admin UID document in Firestore, and
+the Firestore rules—not just the page UI—restrict product reads and writes.
+
+### One-time Firebase setup
+
+1. In Firebase Console, enable **Authentication → Email/Password** and add your
+   own user from the **Users** tab. There is no public sign-up form. Add your
+   deployed site domain under **Authentication → Settings → Authorized
+   domains** if it is not already listed.
+2. Create or enable **Cloud Firestore** for the project.
+3. Publish the rules from [`firestore.rules`](./firestore.rules) in
+   **Firestore Database → Rules**.
+4. In **Authentication → Users**, copy your account's UID. In **Firestore
+   Database → Data**, create a document in the `admins` collection with that UID
+   as the document ID (for example, `admins/your-auth-uid`). Add a field such as
+   `enabled: true`. Admin documents cannot be created or changed by the website.
+5. Open `/admin/` and sign in with that account.
+
+Only a UID with a matching `admins/{uid}` document can read the catalogue or add
+products. Product details include name, category, price, stock quantity,
+description, and an optional image URL. The Firebase web config in
+`app/firebase_config.ts` is client configuration, not a private service-account
+key; keep Firestore rules published to protect the data.
