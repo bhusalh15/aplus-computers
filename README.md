@@ -74,6 +74,21 @@ the Firestore rules—not just the page UI—restrict product reads and writes.
 
 Only a UID with a matching `admins/{uid}` document can read the catalogue or add
 products. Product details include name, category, price, stock quantity,
-description, and an optional image URL. The Firebase web config in
+description, and an optional product image. The Firebase web config in
 `app/firebase_config.ts` is client configuration, not a private service-account
 key; keep Firestore rules published to protect the data.
+
+### Product image library
+
+Product photos are static files in `public/images/products/`, not Firebase
+Storage uploads. They are copied into the static site build and hosted by
+Cloudflare Pages with the rest of the site. The admin image picker shows a
+preview of each committed photo and saves its site path (for example
+`/images/products/demo-laptop.svg`) in the Firestore product record.
+
+To add another image, put the optimized image file in that folder and add its
+path, display name, category, and alt text to
+[`app/admin/product-image-library.ts`](./app/admin/product-image-library.ts).
+Commit and deploy the change for it to appear in the picker. This avoids
+Firebase Storage, but image files cannot be uploaded to the repository directly
+from the live admin panel.

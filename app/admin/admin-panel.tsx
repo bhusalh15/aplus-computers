@@ -20,6 +20,7 @@ import {
 } from "firebase/firestore";
 import { useEffect, useState, type FormEvent } from "react";
 import { getFirebaseAuth, getFirebaseDb } from "../firebase_config";
+import { productImageLibrary } from "./product-image-library";
 
 type Product = {
   id: string;
@@ -470,6 +471,9 @@ export default function AdminPanel() {
 
   const inStockCount = products.filter((product) => product.stock > 0).length;
   const outOfStockCount = products.length - inStockCount;
+  const selectedImage = productImageLibrary.find(
+    (image) => image.src === form.imageUrl,
+  );
 
   return (
     <div className="admin-shell">
@@ -638,12 +642,12 @@ export default function AdminPanel() {
                   {products.map((product) => (
                     <article className="admin-product-row" key={product.id}>
                       {product.imageUrl ? (
-                        // Product photos are supplied as external URLs.
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
                           className="admin-product-image"
                           src={product.imageUrl}
                           alt=""
+                          loading="lazy"
                         />
                       ) : (
                         <span className="admin-product-placeholder">
@@ -787,23 +791,132 @@ export default function AdminPanel() {
                   />
                 </label>
 
-                <label className="admin-field">
-                  <span>
-                    Image URL <small>Optional</small>
-                  </span>
-                  <input
-                    type="url"
-                    name="imageUrl"
-                    placeholder="https://example.com/product.jpg"
-                    value={form.imageUrl}
-                    onChange={(event) =>
-                      setForm({ ...form, imageUrl: event.target.value })
-                    }
-                  />
-                  <small className="admin-field-hint">
-                    Use a direct link to an image hosted online.
-                  </small>
-                </label>
+                <section
+                  className="admin-image-picker"
+                  aria-labelledby="product-image-label"
+                >
+                  <div className="admin-image-picker-heading">
+                    <div>
+                      <h3 id="product-image-label">
+                        Product image <small>Optional</small>
+                      </h3>
+                      <p>Choose a photo from the site image library.</p>
+                    </div>
+                    {form.imageUrl && (
+                      <button
+                        className="admin-image-clear"
+                        type="button"
+                        onClick={() =>
+                          setForm((current) => ({
+                            ...current,
+                            imageUrl: "",
+                          }))
+                        }
+                      >
+                        Clear
+                      </button>
+                    )}
+                  </div>
+
+                  <div
+                    className={`admin-image-preview ${
+                      form.imageUrl ? "admin-image-preview-selected" : ""
+                    }`}
+                    aria-live="polite"
+                  >
+                    {form.imageUrl ? (
+                      <>
+                        <span className="admin-image-preview-art">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={form.imageUrl}
+                            alt={
+                              selectedImage?.alt ??
+                              "Selected product image preview"
+                            }
+                          />
+                        </span>
+                        <span className="admin-image-preview-copy">
+                          <strong>{selectedImage?.name ?? "Selected image"}</strong>
+                          <small>
+                            {selectedImage
+                              ? "This photo will be hosted with your site."
+                              : "This image is already linked to the product."}
+                          </small>
+                        </span>
+                      </>
+                    ) : (
+                      <span className="admin-image-preview-empty">
+                        <span
+                          className="admin-image-preview-placeholder-icon"
+                          aria-hidden="true"
+                        >
+                          ▧
+                        </span>
+                        <span>
+                          <strong>No image selected</strong>
+                          <small>Choose a photo below to preview it here.</small>
+                        </span>
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="admin-image-library-heading">
+                    <span>Demo image library</span>
+                    <small>{productImageLibrary.length} photos</small>
+                  </div>
+                  <div
+                    className="admin-image-library"
+                    role="group"
+                    aria-label="Available product images"
+                  >
+                    {productImageLibrary.map((image) => {
+                      const isSelected = form.imageUrl === image.src;
+
+                      return (
+                        <button
+                          className={`admin-image-option ${
+                            isSelected ? "admin-image-option-selected" : ""
+                          }`}
+                          type="button"
+                          key={image.src}
+                          aria-label={`Select ${image.name}`}
+                          aria-pressed={isSelected}
+                          onClick={() => {
+                            setForm((current) => ({
+                              ...current,
+                              imageUrl: image.src,
+                            }));
+                            setFormError("");
+                            setFormSuccess("");
+                          }}
+                        >
+                          <span className="admin-image-option-art">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={image.src} alt="" loading="lazy" />
+                            {isSelected && (
+                              <span
+                                className="admin-image-option-check"
+                                aria-hidden="true"
+                              >
+                                ✓
+                              </span>
+                            )}
+                          </span>
+                          <span className="admin-image-option-copy">
+                            <strong>{image.name}</strong>
+                            <small>{image.category}</small>
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <p className="admin-field-hint">
+                    Demo photos are committed in{" "}
+                    <code>public/images/products</code> and deployed with the
+                    site.
+                  </p>
+                </section>
 
                 {formError && (
                   <p className="admin-form-message admin-form-error" role="alert">

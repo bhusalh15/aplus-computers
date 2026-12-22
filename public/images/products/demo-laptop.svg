@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fbfcff"/>
+      <stop offset="1" stop-color="#e9effb"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#263d8c"/>
+      <stop offset=".52" stop-color="#527ff1"/>
+      <stop offset="1" stop-color="#a7bdfb"/>
+    </linearGradient>
+    <linearGradient id="display-glow" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#8ee4f2" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#d8e4ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#e9edf4"/>
+      <stop offset="1" stop-color="#aeb9ca"/>
+    </linearGradient>
+    <filter id="shadow" x="-.2" y="-.2" width="1.4" height="1.5">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="11"/>
+      <feOffset dy="12"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope=".19"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="640" height="520" rx="28" fill="url(#background)"/>
+  <circle cx="520" cy="112" r="94" fill="#fff" opacity=".48"/>
+  <circle cx="111" cy="404" r="68" fill="#dbe6fb" opacity=".48"/>
+  <ellipse cx="320" cy="405" rx="220" ry="25" fill="#8d9ab3" opacity=".2"/>
+  <g filter="url(#shadow)">
+    <path d="M190 95h260c12 0 22 10 22 22v204H168V117c0-12 10-22 22-22Z" fill="#242d3c"/>
+    <rect x="181" y="108" width="278" height="199" rx="9" fill="url(#screen)"/>
+    <circle cx="320" cy="209" r="102" fill="url(#display-glow)" opacity=".75"/>
+    <path d="M181 270c46-41 81-44 118-10 38 34 71 30 160-42v89H181Z" fill="#132d71" opacity=".47"/>
+    <path d="M181 287c54-36 87-29 123-3 44 31 91 19 155-23v46H181Z" fill="#b9d1ff" opacity=".55"/>
+    <circle cx="320" cy="101" r="2" fill="#667186"/>
+    <rect x="197" y="317" width="246" height="9" rx="4.5" fill="#586273"/>
+    <path d="M132 326h376l45 44c6 7 1 17-8 17H95c-10 0-14-10-8-17l45-44Z" fill="url(#body)"/>
+    <path d="m166 338 309 0 25 27H141Z" fill="#c6ceda"/>
+    <g fill="none" stroke="#8995a8" stroke-linecap="round" stroke-width="2" opacity=".72">
+      <path d="m182 345 272 0"/>
+      <path d="m174 352 285 0"/>
+      <path d="m166 359 299 0"/>
+      <path d="m197 340-21 25m47-25-16 25m43-25-11 25m37-25-6 25m33-25v25m33-25 6 25m27-25 11 25m18-25 16 25m4-25 21 25"/>
+    </g>
+    <path d="M271 345h98l8 17H263Z" fill="#aeb9ca" stroke="#97a3b6" stroke-width="1.5"/>
+    <path d="M91 376c5 7 11 10 22 10h414c11 0 17-3 22-10" fill="none" stroke="#f8faff" stroke-width="3" opacity=".9"/>
+  </g>
+</svg>
