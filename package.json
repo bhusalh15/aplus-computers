@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "pages:dev": "wrangler pages dev out",
-    "deploy": "npm run build && wrangler pages deploy out --project-name aplus-computers"
+    "pages:deploy": "npm run build && wrangler pages deploy out --project-name aplus-computers",
+    "deploy": "npm run pages:deploy"
   },
   "dependencies": {
     "next": "^16.5.3",

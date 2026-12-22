@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "A+ Computers — Good tech. Great things.",
+  title: "Welcome to A+ Computers",
   description:
-    "Meet your next favorite setup. Shop thoughtfully picked laptops, desktops, monitors, and audio at A+ Computers.",
+    "Welcome to A+ Computers — good technology, friendly people, and a place to feel at home.",
 };
 
 export default function RootLayout({
