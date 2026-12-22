@@ -15,21 +15,29 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Deploy to Cloudflare Pages
 
-This project is configured to export the site to `out/`.
+This project uses Next.js static export, which writes the deployable site to
+`out/`. It does not need a Next.js server or Cloudflare Worker.
 
 **Important:** this is a Cloudflare **Pages** project, not a Workers script.
 The `wrangler deploy` command is for Workers and will fail with a missing
 entry-point error for this static Next.js app. Do not use it as the deploy
 command.
 
-For a Cloudflare Pages Git deployment, use:
+To connect the GitHub repository to Cloudflare Pages:
 
-- **Build command:** `npm run build`
-- **Build output directory:** `out`
-- **Root directory:** `/`
+1. In Cloudflare, open **Workers & Pages** → **Create application** → **Pages**
+   → **Import an existing Git repository**, then select this repository.
+2. Choose **Next.js (Static HTML Export)** as the framework preset.
+3. Use these build settings:
+   - **Production branch:** `main`
+   - **Build command:** `npx next build` (or `npm run build`)
+   - **Build output directory:** `out`
+   - **Root directory:** `/` (the repository root)
+4. Save and deploy. Cloudflare will build and publish the site on pushes to the
+   production branch, and create preview deployments for pull requests.
 
-Pages Git deployments are published automatically after the build; they do not
-need a separate `wrangler deploy` command.
+The Wrangler configuration also points to `out/`, so local Pages development
+and manual Pages deploys use the same output directory.
 
 For a command-line deployment, authenticate with Cloudflare and create the
 Pages project once, then deploy:
